@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "operator_id": "matmul",
+  "purpose": "LLM 每轮依据当前 Top-K 白盒证据选择一个方向和一个具体变换，并只提交 matmul_selected 函数体",
+  "code_scope": {
+    "editable_region": "活动 MATMUL_VARIANT 分支内 matmul_selected(void) 的函数体",
+    "read_only_arrays": ["matrix_a", "matrix_b"],
+    "writable_array": "matrix_c",
+    "fixed_contract": ["N=16", "int32 输入与累加", "输出必须逐元素等于参考结果", "不得修改初始化、校验、ROI、编译器或测量代码"],
+    "single_action_per_round": true
+  },
+  "directions": [
+    {
+      "id": "memory_locality",
+      "name_zh": "改善访存局部性",
+      "hypothesis": "调整访问顺序或工作集分块，减少矩阵元素的跨步访问和缓存重放。Top-K 只能提供当前证据，不代表计数器与该变换存在因果关系。",
+      "actions": [
+        {"id": "loop_reordering", "name_zh": "循环换序", "measure": "只改变 i/j/k 的遍历嵌套次序；保持每个 C[i][j] 的 K 维累加语义。", "parameter_examples": ["loop_order"], "parameter_options": {"loop_order": ["ijk", "ikj", "jik", "jki", "kij", "kji"]}, "codegen": "loop_reordering"},
+        {"id": "loop_blocking", "name_zh": "循环分块", "measure": "选择统一 tile 尺寸，按 i/j/k 三维分块；本轮不再组合循环换序或展开。", "parameter_examples": ["tile_size"], "parameter_options": {"tile_size": [2, 4, 8, 16]}, "codegen": "loop_blocking"},
+        {"id": "local_b_transpose", "name_zh": "局部转置 B", "measure": "在函数局部临时数组中转置 B 后再计算；把转置开销计入同一 ROI，不得修改全局数据或初始化函数。", "parameter_examples": [], "parameter_options": {}, "codegen": "local_b_transpose"}
+      ]
+    },
+    {
+      "id": "register_reuse",
+      "name_zh": "增加寄存器级数据复用",
+      "hypothesis": "让一个输入元素参与多个乘加，或让多个输出累加器留在局部变量中，减少重复加载。",
+      "actions": [
+        {"id": "register_microtile", "name_zh": "寄存器微块", "measure": "一次计算一行的多个相邻输出，以局部累加器复用 A；微块宽度是唯一动作参数。", "parameter_examples": ["micro_n"], "parameter_options": {"micro_n": [2, 4, 8]}, "codegen": "register_microtile"}
+      ]
+    },
+    {
+      "id": "instruction_parallelism",
+      "name_zh": "提高指令级并行度",
+      "hypothesis": "适度展开归约循环或维护独立部分和，降低循环控制依赖并暴露乘加并行性；注意代码尺寸与寄存器压力。",
+      "actions": [
+        {"id": "k_unrolling", "name_zh": "K 维展开", "measure": "只按一个固定因子展开 K 归约循环；因子整除 N=16，不改变归约工作量。", "parameter_examples": ["unroll_factor"], "parameter_options": {"unroll_factor": [2, 4, 8, 16]}, "codegen": "k_unrolling"}
+      ]
+    },
+    {
+      "id": "loop_overhead",
+      "name_zh": "降低循环控制开销",
+      "hypothesis": "减少循环层级或控制指令，但不得以改变工作量、跳过输出或跨越 ROI 为代价。",
+      "actions": [
+        {"id": "j_unrolling", "name_zh": "J 维展开", "measure": "只按一个固定因子展开相邻列更新；因子整除 N=16，不组合 K 维展开。", "parameter_examples": ["unroll_factor"], "parameter_options": {"unroll_factor": [2, 4, 8, 16]}, "codegen": "j_unrolling"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "operator_id": "vector_addition_custom",
+  "workload_id": "vector_addition_custom-n128-f32-r3",
+  "shape": {"N": 128},
+  "dtype": "float32",
+  "repeat": 3,
+  "correctness": {"comparison": "exact", "inputs": "deterministic_integer_valued_float32", "expected_message": "verification passed, operator=vector_addition_custom, N=128, repeat=3, checksum=-47"},
+  "roi_symbol": "operator_region",
+  "a_source": "a/scalar/main.c",
+  "b_source": "b/unroll4/main.c",
+  "direction_id": "vectorization",
+  "action_id": "scalar_unroll",
+  "action_parameters": {"factor": 4},
+  "single_action_review": "operator_selected 只将标量循环改为 4 路展开；输入、验证、ROI、工具链保持相同。"
+}

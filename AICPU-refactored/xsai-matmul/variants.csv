@@ -1,0 +1,130 @@
+id,name,family,parameter,description
+0,ijk,loop_order,ijk,常规 i-j-k 循环顺序
+1,ikj,loop_order,ikj,i-k-j 循环顺序
+2,jik,loop_order,jik,j-i-k 循环顺序
+3,jki,loop_order,jki,j-k-i 循环顺序
+4,kij,loop_order,kij,k-i-j 循环顺序
+5,kji,loop_order,kji,k-j-i 循环顺序
+6,blocked2,blocked_ijk,2,i-j-k 内核的 2x2x2 分块
+7,blocked4,blocked_ijk,4,i-j-k 内核的 4x4x4 分块
+8,blocked8,blocked_ijk,8,i-j-k 内核的 8x8x8 分块
+9,unrolled4,unroll_k_single,4,单累加器的 K 维四路展开
+10,blocked16,blocked_ijk,16,i-j-k 内核的 16x16x16 分块
+11,blocked_ikj2,blocked_ikj,2,i-k-j 内核的 2x2x2 分块
+12,blocked_ikj4,blocked_ikj,4,i-k-j 内核的 4x4x4 分块
+13,blocked_ikj8,blocked_ikj,8,i-k-j 内核的 8x8x8 分块
+14,blocked_ikj16,blocked_ikj,16,i-k-j 内核的 16x16x16 分块
+15,blocked_kij2,blocked_kij,2,k-i-j 内核的 2x2x2 分块
+16,blocked_kij4,blocked_kij,4,k-i-j 内核的 4x4x4 分块
+17,blocked_kij8,blocked_kij,8,k-i-j 内核的 8x8x8 分块
+18,blocked_kij16,blocked_kij,16,k-i-j 内核的 16x16x16 分块
+19,unroll_k2,unroll_k_multi,2,K 维二路独立累加器
+20,unroll_k4_acc,unroll_k_multi,4,K 维四路独立累加器
+21,unroll_k8,unroll_k_multi,8,K 维八路独立累加器
+22,unroll_k16,unroll_k_multi,16,K 维十六路独立累加器
+23,unroll_j2,unroll_j,2,i-k-j 内核的 J 维二路展开
+24,unroll_j4,unroll_j,4,i-k-j 内核的 J 维四路展开
+25,unroll_j8,unroll_j,8,i-k-j 内核的 J 维八路展开
+26,unroll_j16,unroll_j,16,i-k-j 内核的 J 维十六路展开
+27,tile_1x2,register_tile,1x2,同时计算 1x2 个输出
+28,tile_1x4,register_tile,1x4,同时计算 1x4 个输出
+29,tile_2x2,register_tile,2x2,同时计算 2x2 个输出
+30,tile_2x4,register_tile,2x4,同时计算 2x4 个输出
+31,tile_4x2,register_tile,4x2,同时计算 4x2 个输出
+32,tile_4x4,register_tile,4x4,同时计算 4x4 个输出
+33,transposed_b,transpose_b,1,先转置 B 再连续读取
+34,transposed_b_u2,transpose_b,2,转置 B 后使用二路独立累加器
+35,transposed_b_u4,transpose_b,4,转置 B 后使用四路独立累加器
+36,transposed_b_u8,transpose_b,8,转置 B 后使用八路独立累加器
+37,dot_helper,function_structure,noinline,每个输出调用独立点积函数
+38,split_k8,split_k,8,把 K 维分成两个阶段并写回中间结果
+39,column_buffer,data_layout,column,逐列复制 B 后复用连续列缓冲
+40,unroll_k_single2,unroll_k_single,2,单累加器的 K 维二路展开
+41,unroll_k_single8,unroll_k_single,8,单累加器的 K 维八路展开
+42,unroll_k_single16,unroll_k_single,16,单累加器的 K 维十六路展开
+43,unroll_j4_explicit,unroll_j,4-explicit,i-k-j 内核的 J 维四路显式展开
+44,row_helper,function_structure,row,每行调用一次 noinline 辅助函数
+45,tile2_helper,function_structure,2x2,每个 2x2 输出块调用一次 noinline 辅助函数
+46,tile4_helper,function_structure,4x4,每个 4x4 输出块调用一次 noinline 辅助函数
+47,split_k4parts,split_k,4-parts,把 K 维分成四段并逐段写回
+48,split_k8parts,split_k,8-parts,把 K 维分成八段并逐段写回
+49,split_k_partial,split_k,partial-buffer,两个 K 分段分别写入 C 和中间矩阵后归约
+50,panel_pack2,data_layout,panel-2,每次打包 B 的两列并复用
+51,panel_pack4,data_layout,panel-4,每次打包 B 的四列并复用
+52,panel_pack8,data_layout,panel-8,每次打包 B 的八列并复用
+53,blocked_ikj4_uj2,block_unroll,4x2,4x4x4 分块并在 J 维二路展开
+54,blocked_ikj4_uj4,block_unroll,4x4,4x4x4 分块并在 J 维四路展开
+55,blocked_ikj8_uj2,block_unroll,8x2,8x8x8 分块并在 J 维二路展开
+56,blocked_ikj8_uj4,block_unroll,8x4,8x8x8 分块并在 J 维四路展开
+57,transpose_tile1x4,layout_tile,transpose-1x4,转置 B 后使用 1x4 寄存器微块
+58,transpose_tile2x4,layout_tile,transpose-2x4,转置 B 后使用 2x4 寄存器微块
+59,panel_tile1x4,layout_tile,panel-1x4,打包四列 B 后使用 1x4 寄存器微块
+60,panel_tile2x4,layout_tile,panel-2x4,打包四列 B 后使用 2x4 寄存器微块
+61,transpose_block4,layout_block,transpose-block4,转置 B 后使用 4x4x4 分块
+62,transpose_block8,layout_block,transpose-block8,转置 B 后使用 8x8x8 分块
+63,panel_block4,layout_block,panel-block4,按四列打包 B 后使用 4x4x4 分块
+64,panel_block8,layout_block,panel-block8,按八列打包 B 后使用 8x8x8 分块
+65,blocked_ikj4_tile1x4,block_tile,block4-tile1x4,K 维四路分块并计算 1x4 寄存器微块
+66,blocked_ikj8_tile1x4,block_tile,block8-tile1x4,K 维八路分块并计算 1x4 寄存器微块
+67,blocked_ikj4_tile2x4,block_tile,block4-tile2x4,K 维四路分块并计算 2x4 寄存器微块
+68,blocked_ikj8_tile2x4,block_tile,block8-tile2x4,K 维八路分块并计算 2x4 寄存器微块
+69,stripmine_i_69,stripmine_i,rows-2,I-dimension strip mining with 2 rows per chunk
+70,stripmine_i_70,stripmine_i,rows-3,I-dimension strip mining with 3 rows per chunk
+71,stripmine_i_71,stripmine_i,rows-4,I-dimension strip mining with 4 rows per chunk
+72,stripmine_i_72,stripmine_i,rows-5,I-dimension strip mining with 5 rows per chunk
+73,stripmine_i_73,stripmine_i,rows-6,I-dimension strip mining with 6 rows per chunk
+74,stripmine_i_74,stripmine_i,rows-7,I-dimension strip mining with 7 rows per chunk
+75,stripmine_i_75,stripmine_i,rows-8,I-dimension strip mining with 8 rows per chunk
+76,stripmine_i_76,stripmine_i,rows-9,I-dimension strip mining with 9 rows per chunk
+77,stripmine_i_77,stripmine_i,rows-10,I-dimension strip mining with 10 rows per chunk
+78,stripmine_i_78,stripmine_i,rows-11,I-dimension strip mining with 11 rows per chunk
+79,stripmine_j_79,stripmine_j,cols-2,J-dimension strip mining with 2 columns per chunk
+80,stripmine_j_80,stripmine_j,cols-3,J-dimension strip mining with 3 columns per chunk
+81,stripmine_j_81,stripmine_j,cols-4,J-dimension strip mining with 4 columns per chunk
+82,stripmine_j_82,stripmine_j,cols-5,J-dimension strip mining with 5 columns per chunk
+83,stripmine_j_83,stripmine_j,cols-6,J-dimension strip mining with 6 columns per chunk
+84,stripmine_j_84,stripmine_j,cols-7,J-dimension strip mining with 7 columns per chunk
+85,stripmine_j_85,stripmine_j,cols-8,J-dimension strip mining with 8 columns per chunk
+86,stripmine_j_86,stripmine_j,cols-9,J-dimension strip mining with 9 columns per chunk
+87,stripmine_j_87,stripmine_j,cols-10,J-dimension strip mining with 10 columns per chunk
+88,stripmine_j_88,stripmine_j,cols-11,J-dimension strip mining with 11 columns per chunk
+89,stripmine_k_89,stripmine_k,k-2,K-dimension strip mining with chunk 2
+90,stripmine_k_90,stripmine_k,k-3,K-dimension strip mining with chunk 3
+91,stripmine_k_91,stripmine_k,k-4,K-dimension strip mining with chunk 4
+92,stripmine_k_92,stripmine_k,k-5,K-dimension strip mining with chunk 5
+93,stripmine_k_93,stripmine_k,k-6,K-dimension strip mining with chunk 6
+94,stripmine_k_94,stripmine_k,k-7,K-dimension strip mining with chunk 7
+95,stripmine_k_95,stripmine_k,k-8,K-dimension strip mining with chunk 8
+96,stripmine_k_96,stripmine_k,k-9,K-dimension strip mining with chunk 9
+97,stripmine_k_97,stripmine_k,k-10,K-dimension strip mining with chunk 10
+98,stripmine_k_98,stripmine_k,k-11,K-dimension strip mining with chunk 11
+99,rect_tile_99,rect_tile,m2n2,Rectangular register tile candidate
+100,rect_tile_100,rect_tile,m3n3,Rectangular register tile candidate
+101,rect_tile_101,rect_tile,m4n4,Rectangular register tile candidate
+102,rect_tile_102,rect_tile,m5n5,Rectangular register tile candidate
+103,rect_tile_103,rect_tile,m6n6,Rectangular register tile candidate
+104,rect_tile_104,rect_tile,m7n2,Rectangular register tile candidate
+105,rect_tile_105,rect_tile,m8n3,Rectangular register tile candidate
+106,rect_tile_106,rect_tile,m9n4,Rectangular register tile candidate
+107,rect_tile_107,rect_tile,m10n5,Rectangular register tile candidate
+108,rect_tile_108,rect_tile,m11n6,Rectangular register tile candidate
+109,transpose_strip_109,transpose_strip,cols-2,Transpose B then compute 2 columns per strip
+110,transpose_strip_110,transpose_strip,cols-3,Transpose B then compute 3 columns per strip
+111,transpose_strip_111,transpose_strip,cols-4,Transpose B then compute 4 columns per strip
+112,transpose_strip_112,transpose_strip,cols-5,Transpose B then compute 5 columns per strip
+113,transpose_strip_113,transpose_strip,cols-6,Transpose B then compute 6 columns per strip
+114,transpose_strip_114,transpose_strip,cols-7,Transpose B then compute 7 columns per strip
+115,transpose_strip_115,transpose_strip,cols-8,Transpose B then compute 8 columns per strip
+116,transpose_strip_116,transpose_strip,cols-9,Transpose B then compute 9 columns per strip
+117,transpose_strip_117,transpose_strip,cols-10,Transpose B then compute 10 columns per strip
+118,transpose_strip_118,transpose_strip,cols-11,Transpose B then compute 11 columns per strip
+119,panel_strip_119,panel_strip,cols-2,Pack B panel and compute 2 columns per strip
+120,panel_strip_120,panel_strip,cols-3,Pack B panel and compute 3 columns per strip
+121,panel_strip_121,panel_strip,cols-4,Pack B panel and compute 4 columns per strip
+122,panel_strip_122,panel_strip,cols-5,Pack B panel and compute 5 columns per strip
+123,panel_strip_123,panel_strip,cols-6,Pack B panel and compute 6 columns per strip
+124,panel_strip_124,panel_strip,cols-7,Pack B panel and compute 7 columns per strip
+125,panel_strip_125,panel_strip,cols-8,Pack B panel and compute 8 columns per strip
+126,panel_strip_126,panel_strip,cols-9,Pack B panel and compute 9 columns per strip
+127,panel_strip_127,panel_strip,cols-10,Pack B panel and compute 10 columns per strip
+128,panel_strip_128,panel_strip,cols-11,Pack B panel and compute 11 columns per strip

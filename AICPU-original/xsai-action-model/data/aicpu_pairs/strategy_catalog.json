@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "target": "XiangShan AICPU RISC-V C/RTL emu",
+  "rule": "每条 A->B 边只能登记一个具体动作及其参数；不允许用大类名称代替可复现的变换。",
+  "directions": [
+    {
+      "id": "tiling",
+      "name_zh": "分块与数据复用",
+      "kernelband_id": "tiling",
+      "actions": [
+        {
+          "id": "cache_block",
+          "name_zh": "缓存分块",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "layout",
+            "normalization",
+            "reduction"
+          ]
+        },
+        {
+          "id": "register_tile",
+          "name_zh": "寄存器微块",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "layout"
+          ]
+        },
+        {
+          "id": "reduction_chunk",
+          "name_zh": "归约维分段",
+          "scope": [
+            "reduction",
+            "normalization",
+            "loss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vectorization",
+      "name_zh": "向量化与指令利用",
+      "kernelband_id": "vectorization",
+      "actions": [
+        {
+          "id": "scalar_unroll",
+          "name_zh": "标量循环展开",
+          "scope": [
+            "elementwise",
+            "layout",
+            "reduction",
+            "normalization",
+            "matmul",
+            "quantized_matmul",
+            "embedding",
+            "loss"
+          ]
+        },
+        {
+          "id": "multi_accumulator",
+          "name_zh": "多个独立累加器",
+          "scope": [
+            "reduction",
+            "normalization",
+            "matmul",
+            "quantized_matmul"
+          ]
+        },
+        {
+          "id": "simd_intrinsic",
+          "name_zh": "已确认 ISA 支持的 SIMD 指令",
+          "scope": [
+            "elementwise",
+            "layout",
+            "reduction",
+            "matmul",
+            "quantized_matmul"
+          ],
+          "gate": "仅在工具链、目标 ISA 和正确性规范明确支持时启用"
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "name_zh": "融合与中间结果消除",
+      "kernelband_id": "fusion",
+      "actions": [
+        {
+          "id": "fuse_epilogue",
+          "name_zh": "计算与逐元素尾处理融合",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "normalization",
+            "embedding"
+          ]
+        },
+        {
+          "id": "fuse_reduction_apply",
+          "name_zh": "归约与应用阶段融合",
+          "scope": [
+            "reduction",
+            "normalization",
+            "loss"
+          ]
+        },
+        {
+          "id": "remove_temporary",
+          "name_zh": "消除可证明等价的中间数组",
+          "scope": [
+            "elementwise",
+            "embedding",
+            "normalization",
+            "loss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "name_zh": "软件流水与延迟隐藏",
+      "kernelband_id": "pipeline",
+      "actions": [
+        {
+          "id": "software_pipeline",
+          "name_zh": "加载与计算交错",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "reduction",
+            "normalization"
+          ]
+        },
+        {
+          "id": "prefetch",
+          "name_zh": "有界软件预取",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "layout",
+            "embedding"
+          ],
+          "gate": "仅在目标编译器可确认发出有效预取且 ROI 包含额外访存时启用"
+        },
+        {
+          "id": "reduce_dependency_chain",
+          "name_zh": "拆分长依赖链",
+          "scope": [
+            "reduction",
+            "normalization",
+            "loss",
+            "matmul"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reordering",
+      "name_zh": "循环与执行次序",
+      "kernelband_id": "reordering",
+      "actions": [
+        {
+          "id": "loop_interchange",
+          "name_zh": "循环交换",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "layout",
+            "reduction"
+          ]
+        },
+        {
+          "id": "reduction_tree",
+          "name_zh": "归约树次序",
+          "scope": [
+            "reduction",
+            "normalization",
+            "loss"
+          ],
+          "gate": "浮点容差和确定性要求须先固定"
+        },
+        {
+          "id": "outer_inner_order",
+          "name_zh": "外层与内层遍历次序",
+          "scope": [
+            "embedding",
+            "normalization",
+            "elementwise",
+            "layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access_layout",
+      "name_zh": "访问模式与数据布局",
+      "kernelband_id": "access_layout",
+      "actions": [
+        {
+          "id": "contiguous_traversal",
+          "name_zh": "连续地址方向遍历",
+          "scope": [
+            "elementwise",
+            "layout",
+            "matmul",
+            "quantized_matmul",
+            "reduction",
+            "normalization",
+            "embedding",
+            "loss"
+          ]
+        },
+        {
+          "id": "pack_operand",
+          "name_zh": "局部打包或转置操作数",
+          "scope": [
+            "matmul",
+            "quantized_matmul",
+            "layout"
+          ],
+          "gate": "打包成本必须计入同一 ROI"
+        },
+        {
+          "id": "stride_specialization",
+          "name_zh": "已审核步长特化",
+          "scope": [
+            "layout",
+            "reduction",
+            "normalization",
+            "embedding"
+          ],
+          "gate": "仅针对预先登记的合法输入布局"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "source_experiment": "KernelBand/configs/experiments/kernelband_15.yaml",
+  "target": "XiangShan AICPU RISC-V C/RTL emu",
+  "operators": [
+    {
+      "id": "mul_exponent_compensator",
+      "difficulty": 1,
+      "family": "elementwise",
+      "operation": "逐元素乘固定指数补偿常数"
+    },
+    {
+      "id": "sin_kernel",
+      "difficulty": 1,
+      "family": "elementwise",
+      "operation": "按元素正弦"
+    },
+    {
+      "id": "cosine_compute",
+      "difficulty": 1,
+      "family": "elementwise",
+      "operation": "按元素余弦"
+    },
+    {
+      "id": "vector_addition_custom",
+      "difficulty": 2,
+      "family": "elementwise",
+      "operation": "向量加法"
+    },
+    {
+      "id": "add_value",
+      "difficulty": 2,
+      "family": "elementwise",
+      "operation": "逐元素加常数"
+    },
+    {
+      "id": "matrix_transpose",
+      "difficulty": 2,
+      "family": "layout",
+      "operation": "矩阵转置"
+    },
+    {
+      "id": "softmax_triton2",
+      "difficulty": 3,
+      "family": "reduction",
+      "operation": "行 softmax"
+    },
+    {
+      "id": "layer_norm_welfold",
+      "difficulty": 3,
+      "family": "normalization",
+      "operation": "层归一化与仿射变换"
+    },
+    {
+      "id": "triton_matmul",
+      "difficulty": 3,
+      "family": "matmul",
+      "operation": "矩阵乘法"
+    },
+    {
+      "id": "mean_reduction",
+      "difficulty": 4,
+      "family": "reduction",
+      "operation": "指定维均值归约"
+    },
+    {
+      "id": "rope_embedding",
+      "difficulty": 4,
+      "family": "embedding",
+      "operation": "旋转位置编码"
+    },
+    {
+      "id": "cross_entropy2",
+      "difficulty": 4,
+      "family": "loss",
+      "operation": "交叉熵前向及反向"
+    },
+    {
+      "id": "softmax_flaggems",
+      "difficulty": 5,
+      "family": "reduction",
+      "operation": "多布局 softmax 前向及反向"
+    },
+    {
+      "id": "layer_norm_ops",
+      "difficulty": 5,
+      "family": "normalization",
+      "operation": "层归一化前向及反向"
+    },
+    {
+      "id": "int4_matmul",
+      "difficulty": 5,
+      "family": "quantized_matmul",
+      "operation": "INT4 解量化矩阵乘法"
+    }
+  ]
+}
